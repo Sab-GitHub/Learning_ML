@@ -12,8 +12,8 @@ def train(x_train, y_train, epochs=1000, learning_rate=0.01, eval_period = None)
     for epoch in range(epochs):
         pred_y_error = y_train - (m * x_train + b)
 
-        dm = (-2 / n) * np.sum(x_train * pred_y_error)
-        db = (-2 / n) * np.sum(pred_y_error)
+        dm = (-2 / n) * np.sum(x_train * pred_y_error) # Partial derivative of 'E' w.r.t 'm'
+        db = (-2 / n) * np.sum(pred_y_error) # Partial derivative of 'E' w.r.t 'b'
 
         m = m - learning_rate * dm
         b = b - learning_rate * db
