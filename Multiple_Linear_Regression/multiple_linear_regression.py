@@ -6,8 +6,9 @@ def mean_squared_error(X_test, y_test, weights, coeff):
     return error
 
 def train(X_train, y_train, epochs=1000, L=0.001, eval_period=None):
-    n, coeff_nums = X_train.shape
+    X_train, y_train = np.asarray(X_train), np.asarray(y_train) # Converting pandas series into numpy arrays
 
+    n, coeff_nums = X_train.shape
     W = np.zeros(coeff_nums)
     b = 0
 
@@ -20,6 +21,6 @@ def train(X_train, y_train, epochs=1000, L=0.001, eval_period=None):
         b = b - L * db
 
         if eval_period and epoch % eval_period == 0:
-            print(f'[{epoch}]')#: {mean_squared_error(X_train, y_train, W, b)}')
+            print(f'[{epoch}]: {mean_squared_error(X_train, y_train, W, b)}')
 
     return W, b
